@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Periodic Table Trainer</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f8ff;
+        }
+        h1 {
+            color: #333;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 60px);
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .element {
+            padding: 15px;
+            background-color: #87cefa;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .correct {
+            background-color: lightgreen;
+        }
+        .wrong {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Periodic Table Trainer</h1>
+<p>Click elements in correct atomic number order!</p>
+<p id="status">Start with 1</p>
+
+<div class="grid" id="grid"></div>
+
+<script>
+    const elements = [
+        "H","He","Li","Be","B","C","N","O","F","Ne",
+        "Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca"
+    ];
+
+    let current = 0;
+
+    const grid = document.getElementById("grid");
+
+    // Shuffle elements
+    let shuffled = [...elements].sort(() => Math.random() - 0.5);
+
+    shuffled.forEach((el, index) => {
+        let div = document.createElement("div");
+        div.className = "element";
+        div.innerText = el;
+
+        div.onclick = function() {
+            if (el === elements[current]) {
+                div.classList.add("correct");
+                current++;
+                document.getElementById("status").innerText = "Next: " + (current + 1);
+
+                if (current === elements.length) {
+                    document.getElementById("status").innerText = "🎉 Completed!";
+                }
+            } else {
+                div.classList.add("wrong");
+                setTimeout(() => div.classList.remove("wrong"), 500);
+            }
+        };
+
+        grid.appendChild(div);
+    });
+</script>
+
+</body>
+</html>
